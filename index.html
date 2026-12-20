@@ -1,129 +1,140 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Vaccawp — A Jornada Arcana</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#101827;color:#fff3d6;font:14px system-ui;overflow:hidden}#stage{position:fixed;width:100vw;height:100dvh;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#527f55;isolation:isolate}canvas{display:block;width:100%;height:100%;background:#527f55;image-rendering:pixelated;touch-action:none}.hud{position:absolute;z-index:3;top:1.5%;left:1.5%;background:#101b2ddd;border:2px solid #d6bd82;border-radius:10px;padding:clamp(5px,1vw,9px);pointer-events:none;font-size:clamp(10px,1.5vw,16px)}.controls{position:absolute;z-index:4;bottom:2%;left:1.5%;right:1.5%;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.controls button{pointer-events:auto}.pad{display:grid;grid-template-columns:clamp(34px,5vw,54px) clamp(34px,5vw,54px) clamp(34px,5vw,54px);gap:clamp(3px,.5vw,6px)}.pad button:nth-child(1){grid-column:2}.pad button:nth-child(2){grid-column:1;grid-row:2}.pad button:nth-child(3){grid-column:2;grid-row:2}.pad button:nth-child(4){grid-column:3;grid-row:2}.actions{display:grid;grid-template-columns:repeat(2,clamp(54px,7vw,78px));gap:clamp(4px,.6vw,7px)}button{height:clamp(38px,6vw,54px);border:1px solid #e5cf9b;border-radius:10px;background:#263956ef;color:white;font-weight:bold;font-size:clamp(10px,1.35vw,15px)}.screen{position:absolute;z-index:5;inset:0;background:#08111ddd;display:grid;place-items:center}.card{background:#1a2940;border:2px solid #d6bd82;border-radius:16px;padding:clamp(14px,3vw,24px);max-width:min(420px,92%);margin:10px;text-align:center;font-size:clamp(11px,1.7vw,16px)}.card h1{color:#f3d27c;margin:0;font-size:clamp(22px,4vw,34px)}.quest{position:absolute;z-index:3;top:1.5%;right:1.5%;max-width:42%;background:#101b2ddd;border:2px solid #d6bd82;border-radius:9px;padding:6px 8px;font-size:clamp(9px,1.25vw,13px);line-height:1.35;pointer-events:none}.quest b{color:#f3d27c}.hidden{display:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101827;color:#fff3d6;font:14px system-ui}#stage{position:fixed;inset:0;overflow:hidden;background:#527f55}canvas{width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none}.hud,.quest{position:absolute;z-index:3;background:#101b2de8;border:2px solid #d6bd82;border-radius:12px;padding:8px 11px;font-size:clamp(10px,1.5vw,16px);pointer-events:none}.hud{top:10px;left:10px}.quest{top:10px;right:10px;max-width:45%;font-size:clamp(9px,1.3vw,14px)}.quest b{color:#f3d27c}.controls{position:absolute;z-index:4;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.controls button{pointer-events:auto}.pad{display:grid;grid-template-columns:clamp(42px,6vw,64px) clamp(42px,6vw,64px) clamp(42px,6vw,64px);gap:4px}.pad button:nth-child(1){grid-column:2}.pad button:nth-child(2){grid-column:1;grid-row:2}.pad button:nth-child(3){grid-column:2;grid-row:2}.pad button:nth-child(4){grid-column:3;grid-row:2}.actions{display:grid;grid-template-columns:repeat(2,clamp(68px,9vw,94px));gap:6px}button{height:clamp(46px,7vw,64px);border:2px solid #e5cf9b;border-radius:13px;background:#263956ee;color:white;font-weight:800;font-size:clamp(11px,1.5vw,16px);touch-action:none}.screen{position:absolute;z-index:8;inset:0;background:#08111ddd;display:grid;place-items:center}.card{background:#1a2940;border:3px solid #d6bd82;border-radius:22px;padding:clamp(18px,4vw,34px);max-width:min(650px,92%);text-align:center;font-size:clamp(13px,2vw,19px);box-shadow:0 16px 50px #0008}.card h1{font-size:clamp(34px,7vw,58px);color:#f3d27c;margin:0}.card button{padding:0 28px}.hidden{display:none!important}.toast{position:absolute;z-index:6;left:50%;bottom:18%;transform:translateX(-50%);background:#15243aee;border:2px solid #d6bd82;border-radius:12px;padding:10px 16px;max-width:85%;text-align:center;display:none}
 </style>
-<div id="stage"><canvas id="g" width="480" height="270"></canvas>
-<div class="hud">🧙 VACCAWP · Nv <b id="lv">1</b><br>❤️ <b id="hp">100</b>　✨ <b id="mp">60</b><br>EXP <b id="xp">0</b>/30　🪙 <b id="coin">0</b></div><div class="quest" id="quest"><b>MISSÃO: A ameaça dos slimes</b><br><span id="questText">Fale com Mira para começar.</span></div>
-<div class="controls"><div class="pad"><button data-d="up">▲</button><button data-d="left">◀</button><button data-d="down">▼</button><button data-d="right">▶</button></div><div class="actions"><button id="cast">MAGIA</button><button id="talk">FALAR</button></div></div>
-<div class="screen" id="start"><div class="card"><h1>VACCAWP</h1><b>A JORNADA ARCANA</b><p>Explore a Vila Inicial, converse com os moradores e derrote slimes para ganhar experiência e moedas.</p><p>Use WASD/setas ou os controles na tela. Espaço lança magia; E conversa e entra/sai das casas.</p><button id="go">COMEÇAR</button></div></div></div>
+</head>
+<body><div id="stage"><canvas id="game"></canvas>
+<div class="hud">🧙 VACCAWP · Nv <b id="lv">1</b><br>❤️ <b id="hp">100</b>　✨ <b id="mp">60</b><br>EXP <b id="xp">0</b>/30　🪙 <b id="coin">0</b></div>
+<div class="quest"><b>MISSÃO: A ameaça dos slimes</b><br><span id="questText">Fale com Mira para começar.</span></div>
+<div class="controls"><div class="pad"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div><div class="actions"><button id="cast">MAGIA</button><button id="interact">FALAR / ENTRAR</button></div></div>
+<div class="toast" id="toast"></div>
+<div class="screen" id="start"><div class="card"><h1>VACCAWP</h1><b>A JORNADA ARCANA</b><p>Explore uma vila viva, visite casas, converse com moradores e treine no Bosque dos Slimes.</p><p>WASD ou setas para andar · Espaço para magia · E para falar e entrar nas casas.</p><button id="go">COMEÇAR A AVENTURA</button></div></div>
+</div>
 <script>
 (()=> {
-const c=document.querySelector('#g'),x=c.getContext('2d'),$=s=>document.querySelector(s);
-function resizeGame(){const h=360,w=Math.max(202,Math.round(h*innerWidth/innerHeight));c.width=w;c.height=h}resizeGame();addEventListener('resize',resizeGame);
-const W=3200,H=2200;
-const atlas=new Image();atlas.src='assets/sprites.svg?v=map6';
-const heroImg=new Image();heroImg.src='assets/hero.svg?v=map6';
-const p={x:220,y:250,hp:100,mp:60,xp:0,lv:1,coin:0,dir:1,hit:0};
-const keys={},touch={},shots=[],cam={x:0,y:0};
-let started=false,last=0,moving=false,stepFrame=0,questState=0,slimesDefeated=0;
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=s=>document.querySelector(s);
+let vw=480,vh=270,dpr=1;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);vw=Math.max(320,innerWidth);vh=Math.max(220,innerHeight);canvas.width=Math.floor(vw*dpr);canvas.height=Math.floor(vh*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+const WORLD={w:3000,h:2100},keys={},touch={},shots=[];
+const hero=new Image(),atlas=new Image();hero.src='assets/hero.svg';atlas.src='assets/sprites.svg';
+const player={x:360,y:520,hp:100,mp:60,xp:0,level:1,coins:0,dir:'down',moving:false,anim:0,invuln:0};
+let camera={x:0,y:0},started=false,last=0,inside=null,toastTimer=0,quest=0,slimesDone=0;
 const npcs=[
-{x:390,y:260,n:'Mira',sprite:2,t:'Bem-vindo! A área dos slimes fica depois da ponte, ao leste. Prepare-se antes de entrar!'},
-{x:560,y:390,n:'Mestre Orin',sprite:3,t:'Os monstros não atacam na vila. Vá até o Bosque dos Slimes para treinar.'}
+ {name:'Mira',x:440,y:500,kind:1,dialog:'Os slimes ficam no bosque, depois da ponte a leste. Na vila você está seguro!'},
+ {name:'Mestre Orin',x:650,y:690,kind:2,dialog:'A magia atinge os monstros à distância. Aproxime-se do bosque para despertá-los.'},
+ {name:'Lina',x:800,y:410,kind:1,dialog:'Minha casa é pequena, mas quentinha. Entre para conhecer!'},
+ {name:'Tomas',x:1110,y:840,kind:2,dialog:'A ponte ao norte leva até as trilhas antigas.'}
 ];
+const houses=[{x:300,y:720,w:190,h:150,doorX:395,doorY:870,inside:'Casa de Mira',resident:'Mira'},{x:720,y:330,w:190,h:150,doorX:815,doorY:480,inside:'Casa de Lina',resident:'Lina'},{x:1030,y:740,w:190,h:150,doorX:1125,doorY:890,inside:'Casa de Tomas',resident:'Tomas'},{x:1320,y:430,w:190,h:150,doorX:1415,doorY:580,inside:'Casa do Ferreiro',resident:'Ferreiro'}];
 const slimes=[
-{x:1940,y:510,h:30,cd:0,awake:false},{x:2110,y:650,h:30,cd:0,awake:false},
-{x:2310,y:480,h:30,cd:0,awake:false},{x:2500,y:760,h:30,cd:0,awake:false},
-{x:2030,y:980,h:30,cd:0,awake:false},{x:2380,y:1120,h:30,cd:0,awake:false},
-{x:2700,y:900,h:30,cd:0,awake:false},{x:2820,y:1250,h:30,cd:0,awake:false}
+{x:2070,y:520,hp:36,max:36,awake:false},{x:2220,y:640,hp:36,max:36,awake:false},{x:2440,y:480,hp:36,max:36,awake:false},
+{x:2580,y:760,hp:36,max:36,awake:false},{x:2110,y:920,hp:36,max:36,awake:false},{x:2390,y:1080,hp:36,max:36,awake:false},
+{x:2700,y:990,hp:36,max:36,awake:false},{x:2810,y:1260,hp:36,max:36,awake:false}
 ];
 const trees=[];
-for(let y=80;y<H;y+=135)for(let xx=70;xx<W;xx+=145){if((xx<850&&y<700)||(xx>1750&&y>350&&y<1350))continue;trees.push({x:xx+((xx+y)%43),y:y+((xx*3+y)%37)})}
-const houses=[{x:140,y:430},{x:520,y:170},{x:610,y:520},{x:980,y:340},{x:1080,y:800},{x:1280,y:260}];let interior=false,insideDoor=null;
-let interior=false,insideDoor=null;
-const rand=(n)=>{let v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
-const obstacles=Array.from({length:70},(_,i)=>({x:rand(i+440)*W,y:rand(i+940)*H,w:24,h:16})).filter(o=>!(o.y<540||o.y>H-100));
-const obstacles=Array.from({length:70},(_,i)=>({x:rand(i+440)*W,y:rand(i+940)*H,w:24,h:16})).filter(o=>o.y>540&&o.y<H-100);
-function box(a,b,w,h,col){x.fillStyle=col;x.fillRect(a,b,w,h)}
-function sprite(i,a,b,w,h,dir=0,walk=0){const src=i===0?heroImg:atlas;if(!src.complete||!src.naturalWidth)return;x.save();let bob=walk?Math.sin(stepFrame*Math.PI/2)*2:0;x.translate(a+w/2,b+h/2+bob);if(dir===1)x.scale(-1,1);else if(dir===2)x.scale(1,-1);if(i===0)x.drawImage(src,0,0,64,64,-w/2,-h/2,w,h);else x.drawImage(src,(i-1)*64,0,64,64,-w/2,-h/2,w,h);if(walk){x.fillStyle='#35243a';x.fillRect(-w*.22,h*.34+(stepFrame%2)*2,7,4);x.fillRect(w*.06,h*.34+((stepFrame+1)%2)*2,7,4)}x.restore()}
-function house(h){
- let a=h.x,b=h.y;
- box(a+8,b+52,138,76,'#694633');box(a,b+34,154,92,'#b98d66');box(a+9,b+42,136,80,'#d0a77b');
- box(a-13,b+20,180,29,'#493448');box(a-7,b+25,168,18,'#79505a');
- for(let k=0;k<7;k++){box(a+2+k*23,b+15-(k%2)*4,24,10,k%2?'#9d4f3e':'#b65e48')}
- box(a+28,b+4,99,16,'#a95a48');box(a+34,b+7,86,10,'#c8795d');
- box(a+65,b+73,28,53,'#49352f');box(a+70,b+77,18,49,'#70483a');
- box(a+19,b+55,18,20,'#e7c88e');box(a+117,b+55,18,20,'#e7c88e');
- box(a+15,b+123,125,6,'#80553d');box(a+53,b+126,52,5,'#c5a079');
+for(let y=65;y<WORLD.h-40;y+=105)for(let x=45;x<WORLD.w-40;x+=112){
+ const safe=(x<1650&&y<1020)||(x>1770&&x<2920&&y>300&&y<1450);
+ if(!safe && (x%3!==0 || y%2===0))trees.push({x:x+(x*y%37),y:y+(x+y)%29});
 }
-function tree(t){
- let a=t.x,b=t.y;
- // Trunk with bark texture and root flare.
- box(a+25,b+47,19,48,'#392b27');box(a+28,b+49,12,42,'#805039');box(a+34,b+53,3,34,'#a36a43');
- box(a+20,b+83,8,9,'#60402f');box(a+42,b+84,9,8,'#60402f');
- // Rounded layered canopy with deep shadow, midtone foliage and highlights.
- const layers=[
- [-5,31,39,32,'#174b35'],[8,15,45,43,'#1d5b3b'],[34,18,42,40,'#205f3d'],
- [3,1,39,40,'#287044'],[27,-8,39,43,'#347e46'],[49,7,27,34,'#286b3e'],
- [17,12,43,39,'#438b4b'],[0,28,34,25,'#2c7540'],[38,29,34,25,'#347d43']
- ];
- layers.forEach(z=>box(a+z[0],b+z[1],z[2],z[3],z[4]));
- // Pixel clusters create leaf volume rather than a flat square canopy.
- [[8,13,10,7,'#65a94d'],[22,3,9,8,'#75b957'],[43,8,10,7,'#5da34b'],
- [3,34,9,7,'#3b8848'],[29,24,12,8,'#58a34e'],[55,29,8,7,'#4b9848'],
- [17,44,11,7,'#367e42'],[42,48,10,6,'#3b8744'],[31,13,7,6,'#8acb5e'],
- [13,22,6,5,'#9bd36a'],[51,17,6,5,'#83c45a'],[35,36,7,5,'#78b954']
- ].forEach(z=>box(a+z[0],b+z[1],z[2],z[3],z[4]));
- // Small dark gaps and leaf glints.
- box(a+24,b+34,5,4,'#245f39');box(a+47,b+39,4,4,'#28673c');
- box(a+15,b+18,4,3,'#b1db76');box(a+37,b+8,4,3,'#c0df80');
+const bushes=[];
+for(let i=0;i<110;i++){const x=90+(i*173)%1800,y=100+(i*127)%1900;if(!(x<1650&&y<1020))bushes.push({x,y})}
+const rand=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function line(points,width,color){ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);points.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=color;ctx.stroke()}
+function ellipse(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()}
+function showToast(msg){const el=$('#toast');el.textContent=msg;el.style.display='block';toastTimer=3}
+function drawGrass(){rect(0,0,WORLD.w,WORLD.h,'#527f55');for(let i=0;i<5200;i++){const x=rand(i+1)*WORLD.w,y=rand(i+6000)*WORLD.h,v=rand(i+13000);if(v<.25){rect(x,y,3,7,'#8dad68');rect(x+3,y+2,2,4,'#b5c978')}else if(v<.42){rect(x,y,6,3,'#6c9862');rect(x+2,y-2,3,2,'#87ad6d')}else if(v<.48){rect(x,y,3,3,'#f2dfa1');rect(x+3,y-2,2,2,'#f6edc6')}else if(v<.51){rect(x,y,6,4,'#77836b');rect(x+2,y-2,4,2,'#a6a38a')}}}
+function drawRiverAndPaths(){
+ line([[710,-80],[780,120],[735,300],[820,470],[900,620],[870,790],[970,980],[1040,1180],[1110,1500],[1250,1810],[1320,2200]],130,'#285f79');
+ line([[710,-80],[780,120],[735,300],[820,470],[900,620],[870,790],[970,980],[1040,1180],[1110,1500],[1250,1810],[1320,2200]],106,'#398eaa');
+ line([[710,-80],[780,120],[735,300],[820,470],[900,620],[870,790],[970,980],[1040,1180],[1110,1500],[1250,1810],[1320,2200]],5,'#79cbd0');
+ line([[-50,930],[220,930],[420,960],[680,960],[900,1000],[1130,1030],[1410,1040],[1680,1060],[1900,1070]],100,'#a77e50');
+ line([[-50,930],[220,930],[420,960],[680,960],[900,1000],[1130,1030],[1410,1040],[1680,1060],[1900,1070]],5,'#dfbd83');
+ line([[540,890],[540,690],[650,590],[710,510]],42,'#b78d5b');
+ line([[970,960],[1070,830],[1230,730],[1430,730],[1570,780]],42,'#b78d5b');
+ // Wooden bridge crossing the river
+ rect(747,423,164,78,'#62412c');for(let i=0;i<8;i++){rect(754+i*19,430,14,62,i%2?'#b77c49':'#d09a5d');rect(754+i*19,430,3,62,'#e0bd7d')}
+ rect(744,420,170,9,'#e4c184');rect(744,493,170,9,'#e4c184');rect(744,416,9,84,'#70472d');rect(905,416,9,84,'#70472d');
+ // Pond and shrine
+ ellipse(360,260,150,100,'#285f79');ellipse(360,260,132,83,'#398eaa');ellipse(326,239,58,18,'#7dcbd0');
+ rect(326,214,68,52,'#77766b');rect(335,222,50,36,'#a39a82');rect(348,198,24,18,'#5e536f');
+ // Training field fence, gated entrance
+ rect(1880,330,1000,8,'#62472f');rect(1880,330,8,1080,'#62472f');rect(2872,330,8,1080,'#62472f');rect(1880,1402,1000,8,'#62472f');
+ for(let y=345;y<1400;y+=76){rect(1876,y,16,7,'#d3b47b');rect(2868,y,16,7,'#d3b47b')}
+ for(let x=1900;x<2860;x+=76){rect(x,326,7,16,'#d3b47b');rect(x,1398,7,16,'#d3b47b')}
+ rect(1870,850,30,150,'#527f55');rect(1879,858,13,134,'#b68b59');
+ ctx.fillStyle='#fff1c7';ctx.font='bold 22px system-ui';ctx.fillText('BOSQUE DOS SLIMES',2070,390);ctx.font='14px system-ui';ctx.fillText('Área de treinamento • os monstros despertam quando você se aproxima',1980,418);
+ // Garden
+ rect(840,1160,260,190,'#8e6c45');rect(852,1172,236,166,'#c09a62');
+ for(let r=0;r<5;r++)for(let c=0;c<7;c++){rect(868+c*30,1187+r*28,18,13,'#659044');rect(874+c*30,1182+r*28,7,7,'#a2c75b')}
+ for(let x=830;x<1110;x+=26){rect(x,1150,4,210,'#d8bd87')}
 }
-function bush(a,b,scale=1){
- const q=scale;
- // Low, rounded shrub with layered foliage and tiny leaf highlights.
- x.fillStyle='#173f30';x.fillRect(a,b+12*q,34*q,10*q);
- x.fillStyle='#205b38';x.fillRect(a+2*q,b+7*q,30*q,13*q);
- x.fillStyle='#2f7841';x.fillRect(a+5*q,b+3*q,24*q,14*q);
- x.fillStyle='#46934a';x.fillRect(a+9*q,b,16*q,12*q);
- x.fillStyle='#67ad50';x.fillRect(a+10*q,b+2*q,7*q,4*q);
- x.fillStyle='#83c45a';x.fillRect(a+20*q,b+5*q,5*q,4*q);
- x.fillStyle='#286b3d';x.fillRect(a+4*q,b+12*q,7*q,5*q);
- x.fillStyle='#3b8544';x.fillRect(a+25*q,b+13*q,6*q,4*q);
+function drawTree(t){const x=t.x,y=t.y;ellipse(x+37,y+86,35,9,'#294c38aa');rect(x+27,y+48,20,45,'#583b2b');rect(x+31,y+51,11,39,'#94603e');rect(x+36,y+53,3,34,'#b47a4a');
+ const layers=[[-8,30,44,34,'#174b35'],[5,12,50,48,'#1e5b3b'],[35,15,44,43,'#205f3d'],[1,0,42,42,'#287044'],[27,-8,42,47,'#347e46'],[52,5,30,39,'#286b3e'],[16,13,47,42,'#438b4b'],[0,31,38,26,'#2c7540'],[42,31,35,26,'#347d43']];layers.forEach(a=>rect(x+a[0],y+a[1],a[2],a[3],a[4]));
+ [[8,13,10,7,'#65a94d'],[22,3,9,8,'#75b957'],[43,8,10,7,'#5da34b'],[3,34,9,7,'#3b8848'],[29,24,12,8,'#58a34e'],[55,29,8,7,'#4b9848'],[17,44,11,7,'#367e42'],[42,48,10,6,'#3b8744'],[31,13,7,6,'#8acb5e'],[13,22,6,5,'#9bd36a'],[51,17,6,5,'#83c45a'],[35,36,7,5,'#78b954']].forEach(a=>rect(x+a[0],y+a[1],a[2],a[3],a[4]));
 }
-function path(points,width,color){x.beginPath();x.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)x.lineTo(points[i][0],points[i][1]);x.lineWidth=width;x.lineCap='round';x.lineJoin='round';x.strokeStyle=color;x.stroke()}
-function drawWorldDetails(){
- // Meandering river in the northern/eastern wilderness with a wooden crossing.
- path([[720,0],[790,170],[735,310],[820,470],[900,620],[870,790],[970,980],[1040,1180],[1110,1600],[1240,1900],[1320,2200]],118,'#285f79');
- path([[720,0],[790,170],[735,310],[820,470],[900,620],[870,790],[970,980],[1040,1180],[1110,1600],[1240,1900],[1320,2200]],98,'#388eaa');
- path([[720,0],[790,170],[735,310],[820,470],[900,620],[870,790],[970,980],[1040,1180],[1110,1600],[1240,1900],[1320,2200]],5,'#75c5c8');
- // Side paths connect the village, bridge and training forest.
- path([[0,620],[260,620],[440,655],[650,655],[850,700],[1120,700],[1300,750],[1485,750],[1700,780]],82,'#b88f5d');
- path([[0,620],[260,620],[440,655],[650,655],[850,700],[1120,700],[1300,750],[1485,750],[1700,780]],5,'#d8b87b');
- path([[500,570],[500,370],[610,280],[700,200]],42,'#b88f5d');
- path([[960,640],[1080,510],[1200,450],[1390,450],[1490,500]],40,'#b88f5d');
- // Wooden bridge over the river.
- box(755,430,150,58,'#65432e');for(let k=0;k<7;k++){box(760+k*21,434,13,50,k%2?'#b9824d':'#c9945c');box(760+k*21,434,3,50,'#e0b878')}
- box(748,425,164,8,'#e1bd7d');box(748,486,164,8,'#e1bd7d');box(748,421,8,72,'#70472d');box(904,421,8,72,'#70472d');
- // Ponds and a small island shrine in the northwest.
- x.fillStyle='#285f79';x.beginPath();x.ellipse(360,180,135,88,0,0,Math.PI*2);x.fill();
- x.fillStyle='#398eaa';x.beginPath();x.ellipse(360,180,119,73,0,0,Math.PI*2);x.fill();
- x.fillStyle='#75c5c8';x.beginPath();x.ellipse(335,158,55,16,-.25,0,Math.PI*2);x.fill();
- box(326,135,68,52,'#77766b');box(335,143,50,36,'#a39a82');box(348,119,24,18,'#5e536f');
- // Farm and fenced vegetable plots in the southern village.
- box(760,840,250,180,'#9c7549');box(770,850,230,160,'#c19a60');
- for(let r=0;r<5;r++)for(let q=0;q<7;q++){box(785+q*29,866+r*27,17,14,'#6c9b45');box(790+q*29,861+r*27,7,7,'#9ac45b')}
- for(let q=0;q<11;q++){box(748+q*25,830,4,205,'#d5b27b');box(748+q*25,830,4,205,'#d5b27b')}
- // Decorative rocks, flowers and grass clumps, avoiding the safe road itself.
- for(let i=0;i<180;i++){let xx=rand(i+500)*W,yy=rand(i+850)*H;if(yy>535&&yy<665&&xx<1500)continue;
-  if(i%4===0){box(xx,yy,7,5,'#777d69');box(xx+2,yy-2,4,3,'#a6a58a')}
-  else if(i%3===0){box(xx,yy,3,5,'#f2d58c');box(xx+3,yy-2,3,4,'#e8a9a0')}
-  else{box(xx,yy,5,3,'#8eaf68');box(xx+3,yy-3,4,3,'#b5ca79')}
- }
- // Dense forest belts frame the edges of the overworld.
- for(let xx=0;xx<W;xx+=78){if(xx>230&&xx<680)continue;tree({x:xx,y:8});tree({x:xx+22,y:H-90})}
- for(let yy=100;yy<H-100;yy+=90){tree({x:8,y:yy});tree({x:W-72,y:yy+20})}
-}
-function drawInterior(){box(0,0,c.width,c.height,'#302b35');for(let yy=0;yy<c.height;yy+=28){box(0,yy,c.width,2,'#604332');for(let xx=(yy%56?18:0);xx<c.width;xx+=74){box(xx,yy+3,2,24,'#8d6346');box(xx+3,yy+4,67,1,'#a77a53')}}box(0,0,c.width,24,'#493342');box(0,0,c.width,7,'#79515a');box(c.width*.16,38,58,43,'#6a4534');box(c.width*.18,41,54,36,'#74b9c7');box(c.width*.205,41,3,36,'#e6c78c');box(c.width*.18,57,54,3,'#e6c78c');box(c.width*.31,c.height*.37,c.width*.38,c.height*.31,'#593c68');box(c.width*.33,c.height*.39,c.width*.34,c.height*.27,'#986a9c');box(c.width*.36,c.height*.42,c.width*.28,c.height*.21,'#c49aaf');box(c.width*.1,c.height*.16,72,25,'#6c4935');box(c.width*.1,c.height*.13,72,9,'#a4774b');box(c.width*.12,c.height*.18,12,18,'#d3a85c');box(c.width*.72,c.height*.16,54,48,'#704c37');box(c.width*.75,c.height*.11,48,10,'#a4774b');sprite(2,c.width*.75,c.height*.54,34,40,0,0);x.fillStyle='#fff1d4';x.font='10px monospace';x.fillText('Moradora',c.width*.73,c.height*.52);box(c.width/2-24,c.height-34,48,34,'#49352f');box(c.width/2-18,c.height-30,36,30,'#936044');box(c.width/2+10,c.height-17,3,3,'#f3d27c');sprite(0,p.x-18,p.y-24,36,42,p.dir,moving?stepFrame:0);x.fillStyle='#fff1c7';x.font='11px system-ui';x.textAlign='center';x.fillText('E • SAIR',c.width/2,c.height-42);x.textAlign='start'}
-function draw(){x.clearRect(0,0,c.width,c.height);if(interior){drawInterior();return}x.save();x.translate(-cam.x,-cam.y);box(0,0,W,H,'#527f55');for(let i=0;i<6200;i++){let gx=rand(i+1)*W,gy=rand(i+9001)*H,r=rand(i+17001);if(r<.35)box(gx,gy,3+rand(i+30)*8,2+rand(i+50)*3,['#5b895c','#47764e','#628d5d','#3f704a'][Math.floor(rand(i+70)*4)]);else if(r<.79){let hh=4+rand(i+90)*7;box(gx,gy,2,hh,'#8eaf68');box(gx+2,gy+1,2,Math.max(2,hh-2),'#b1c879')}else if(r<.94){box(gx,gy,3,3,'#e6d99a');box(gx+2,gy-2,2,2,'#fff0bf')}else{box(gx,gy,5,4,'#777d69');box(gx+2,gy-2,4,2,'#a6a58a')}}drawWorldDetails();path([[0,620],[260,620],[440,655],[650,655],[850,700],[1120,700],[1300,750],[1485,750],[1700,780]],88,'#a97f50');path([[0,620],[260,620],[440,655],[650,655],[850,700],[1120,700],[1300,750],[1485,750],[1700,780]],4,'#e1bd85');houses.forEach(h=>house(h));trees.forEach(tree);box(1780,300,10,1180,'#60462f');box(1780,300,1120,10,'#60462f');box(2890,300,10,1180,'#60462f');box(1780,1470,1120,10,'#60462f');for(let yy=315;yy<1470;yy+=76){box(1775,yy,20,8,'#d6bd82');box(2885,yy,20,8,'#d6bd82')}for(let xx=1800;xx<2890;xx+=76){box(xx,295,8,20,'#d6bd82');box(xx,1465,8,20,'#d6bd82')}box(1768,700,32,125,'#527f55');box(1777,706,14,112,'#b69a6c');x.fillStyle='#fff1c7';x.font='bold 18px system-ui';x.fillText('BOSQUE DOS SLIMES',2030,345);x.font='13px system-ui';x.fillText('Área de treinamento • aproxime-se para despertar os monstros',1900,372);obstacles.forEach((o,i)=>bush(o.x,o.y,.7+rand(i+1400)*.8));npcs.forEach(n=>{let bob=Math.sin(performance.now()/420+n.x)*1.5;sprite(n.sprite,n.x-19,n.y-34+bob,38,42,n.dir||0,n.walking?stepFrame:0);x.fillStyle='#fff';x.font='12px monospace';x.textAlign='center';x.fillText(n.n,n.x,n.y-40+bob)});x.textAlign='start';slimes.forEach(m=>{if(m.h>0){sprite(4,m.x-19,m.y-22,38,36,0,Math.floor(performance.now()/180));box(m.x-13,m.y-25,26,4,'#333');box(m.x-13,m.y-25,26*m.h/30,4,'#ed6b6b')}});shots.forEach(sh=>{x.save();x.shadowColor='#b56aff';x.shadowBlur=12;x.fillStyle='#9b45ff';x.beginPath();x.arc(sh.x,sh.y,7,0,Math.PI*2);x.fill();x.fillStyle='#f5d9ff';x.beginPath();x.arc(sh.x-2,sh.y-2,3,0,Math.PI*2);x.fill();x.restore()});x.save();if(p.hit>0&&Math.floor(performance.now()/80)%2===0)x.globalAlpha=.35;sprite(0,p.x-22,p.y-32,44,50,p.dir,moving?stepFrame:0);x.restore();x.restore()}function hud(){$('#lv').textContent=p.lv;$('#hp').textContent=Math.ceil(p.hp);$('#mp').textContent=Math.ceil(p.mp);$('#xp').textContent=p.xp;$('#coin').textContent=p.coin;$('#questText').textContent=questState===0?'Explore a vila. Fale com Mira para iniciar.':questState===1?'Vá ao bosque e derrote slimes: '+slimesDefeated+'/3.':questState===2?'Volte à vila e fale com Mira!':'Missão concluída! Recompensa recebida.'}
-function cast(){if(p.mp<8)return;p.mp-=8;let m=slimes.filter(z=>z.h>0&&z.awake).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];let dx=m?m.x-p.x:p.dir,dy=m?m.y-p.y:0,l=Math.hypot(dx,dy)||1;shots.push({x:p.x,y:p.y-12,vx:dx/l*310,vy:dy/l*310,t:1.3})}
-function talk(){if(interior){enterHouse();return}let nearHouse=houses.find(h=>Math.hypot(p.x-(h.x+79),p.y-(h.y+139))<48);if(nearHouse){enterHouse();return}let n=npcs.find(z=>Math.hypot(z.x-p.x,z.y-p.y)<58);if(!n){alert('Aproxime-se de um morador ou da porta de uma casa para interagir.');return}if(n.n==='Mira'){if(questState===0){questState=1;alert('Mira: Os slimes estão no bosque a leste. Derrote 3 deles e volte para receber sua recompensa!')}else if(questState===1)alert('Mira: Siga pela estrada para leste. Você está preparado! Slimes: '+slimesDefeated+'/3.');else if(questState===2){questState=3;p.xp+=25;p.coin+=20;if(p.xp>=p.lv*30){p.xp-=p.lv*30;p.lv++;p.hp=100;p.mp=60}alert('Mira: Você salvou a vila! +25 EXP e +20 moedas.')}else alert('Mira: Obrigada por proteger a vila!')}else alert(n.t);hud()}
-function collides(nx,ny){const r=13;if(nx<r||ny<r||nx>W-r||ny>H-r)return true;if(interior){if(nx<18||nx>c.width-18||ny<28||ny>c.height-16)return true;const furn=[{x:c.width*.1,y:c.height*.13,w:72,h:35},{x:c.width*.31,y:c.height*.37,w:c.width*.38,h:c.height*.31},{x:c.width*.72,y:c.height*.11,w:54,h:53}];return furn.some(o=>nx+r>o.x&&nx-r<o.x+o.w&&ny+r>o.y&&ny-r<o.y+o.h)}for(const t of trees)if(nx>t.x+12&&nx<t.x+58&&ny>t.y+42&&ny<t.y+96)return true;for(const h of houses){let dx=h.x+79;if(nx>h.x-12&&nx<h.x+166&&ny>h.y+25&&ny<h.y+132){if(Math.abs(nx-dx)<19&&ny>h.y+112&&ny<h.y+145)continue;return true}}for(const b of obstacles)if(nx>b.x-12&&nx<b.x+b.w+12&&ny>b.y-10&&ny<b.y+b.h+10)return true;if(nx>1780&&nx<2898&&ny>300&&ny<1480&&!(nx<1810&&ny>700&&ny<830))return true;let riverX=720+Math.sin(ny/120)*140+ny*.23;if(nx>680&&nx<1370&&Math.abs(nx-riverX)<48&&!(ny>420&&ny<500))return true;return false}
-function enterHouse(){if(interior){interior=false;p.x=insideDoor.x;p.y=insideDoor.y;return}let h=houses.find(v=>Math.hypot(p.x-(v.x+79),p.y-(v.y+139))<48);if(!h)return;insideDoor={x:h.x+79,y:h.y+146};interior=true;p.x=c.width/2;p.y=c.height-60;cam.x=cam.y=0}
-function frame(t){if(!started)return;let dt=Math.min(.04,(t-last)/1000||0);last=t;let dx=(keys.ArrowRight||keys.d||touch.right?1:0)-(keys.ArrowLeft||keys.a||touch.left?1:0),dy=(keys.ArrowDown||keys.s||touch.down?1:0)-(keys.ArrowUp||keys.w||touch.up?1:0);moving=!!(dx||dy);if(moving){let l=Math.hypot(dx,dy);dx/=l;dy/=l;p.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?0:2);let speed=interior?115:145,nx=p.x+dx*speed*dt,ny=p.y+dy*speed*dt;if(!collides(nx,p.y))p.x=nx;if(!collides(p.x,ny))p.y=ny;stepFrame=Math.floor(t/110)}p.hit=Math.max(0,p.hit-dt);if(!interior){npcs.forEach(n=>{n.patrol=(n.patrol||0)+dt;if(n.patrol>3){n.patrol=0;n.wander=Math.random()*Math.PI*2}let a=n.wander||0,nx=n.x+Math.cos(a)*8*dt,ny=n.y+Math.sin(a)*5*dt;if(!collides(nx,ny)){n.x=nx;n.y=ny;n.dir=Math.abs(Math.cos(a))>Math.abs(Math.sin(a))?(Math.cos(a)>0?1:3):(Math.sin(a)>0?0:2);n.walking=true}else n.walking=false});slimes.forEach(m=>{if(m.h<=0)return;let d=Math.hypot(p.x-m.x,p.y-m.y);m.awake=d<125;if(m.awake){let sx=p.x-m.x,sy=p.y-m.y,l=Math.hypot(sx,sy)||1;if(d>28){m.x+=sx/l*48*dt;m.y+=sy/l*48*dt}else if(m.cd<=0&&p.hit<=0){p.hp=Math.max(0,p.hp-9);p.hit=.8;m.cd=1.15;if(p.hp<=0){p.hp=100;p.x=180;p.y=210;alert('Você foi derrotado e voltou para a vila segura.')}}m.cd=Math.max(0,m.cd-dt)}});shots.forEach(sh=>{sh.x+=sh.vx*dt;sh.y+=sh.vy*dt;sh.t-=dt;slimes.forEach(m=>{if(m.h>0&&m.awake&&Math.hypot(m.x-sh.x,m.y-sh.y)<23){m.h-=18;sh.t=0;if(m.h<=0){if(questState===1){slimesDefeated++;if(slimesDefeated>=3)questState=2}p.xp+=12;p.coin+=4+Math.floor(Math.random()*4);if(p.xp>=p.lv*30){p.xp-=p.lv*30;p.lv++;p.hp=100;p.mp=60}}}})});shots.splice(0,shots.length,...shots.filter(sh=>sh.t>0));p.mp=Math.min(60,p.mp+dt*2);cam.x=Math.max(0,Math.min(W-c.width,p.x-c.width/2));cam.y=Math.max(0,Math.min(H-c.height,p.y-c.height/2))}draw();hud();requestAnimationFrame(frame)}
-document.querySelectorAll('[data-d]').forEach(b=>{let d=b.dataset.d;b.onpointerdown=e=>{e.preventDefault();touch[d]=1};['pointerup','pointercancel','pointerleave'].forEach(v=>b.addEventListener(v,()=>touch[d]=0))});
-onkeydown=e=>{keys[e.key]=1;if(e.key===' ')cast();if(e.key.toLowerCase()==='e')talk()};onkeyup=e=>keys[e.key]=0;
-$('#cast').onclick=cast;$('#talk').onclick=talk;const begin=()=>{if(started)return;$('#start').classList.add('hidden');started=true;last=performance.now();requestAnimationFrame(frame)};$('#go').onclick=begin;$('#go').onpointerup=e=>{e.preventDefault();begin()};
-draw();hud();
+function drawBush(b){const x=b.x,y=b.y;ellipse(x+18,y+17,23,7,'#264a34');rect(x,y+10,38,13,'#205b38');rect(x+4,y+5,29,15,'#2f7841');rect(x+9,y,20,13,'#46934a');rect(x+11,y+2,7,4,'#83c45a');rect(x+23,y+6,6,4,'#67ad50');rect(x+3,y+13,7,4,'#286b3d')}
+function drawHouse(h){const x=h.x,y=h.y;ellipse(x+95,y+144,98,12,'#344b37');rect(x+9,y+54,172,90,'#694633');rect(x,y+37,190,102,'#b98d66');rect(x+10,y+45,170,87,'#d0a77b');rect(x-12,y+23,214,31,'#493448');rect(x-6,y+28,202,19,'#79505a');for(let i=0;i<8;i++)rect(x+i*25-3,y+16-(i%2)*3,27,12,i%2?'#9d4f3e':'#b65e48');rect(x+40,y+4,112,17,'#a95a48');rect(x+47,y+7,98,11,'#c8795d');rect(x+77,y+84,36,58,'#49352f');rect(x+82,y+88,26,54,'#70483a');rect(x+24,y+65,22,24,'#e7c88e');rect(x+145,y+65,22,24,'#e7c88e');rect(x+13,y+140,164,7,'#80553d');rect(x+66,y+145,58,6,'#c5a079')}
+function drawActor(img,x,y,w,h,dir,frame,isHero=false){const bob=frame?Math.sin(frame*Math.PI/2)*2:0;ctx.save();ctx.translate(x,y+bob);if(dir==='left')ctx.scale(-1,1);if(dir==='up')ctx.scale(1,-1);if(img.complete&&img.naturalWidth){if(isHero)ctx.drawImage(img,-w/2,-h/2,w,h);else ctx.drawImage(img,(frame%2)*64,0,64,64,-w/2,-h/2,w,h)}else{rect(-w/3,-h/2,w*2/3,h/2,'#7138a8');rect(-w/4,-h/2-10,w/2,12,'#e8d5ef')}
+ if(frame){rect(-w*.22,h*.31,7,5,'#49352f');rect(w*.04,h*.31+((frame%2)*2),7,5,'#49352f')}ctx.restore()}
+function drawInterior(){rect(0,0,vw,vh,'#382d35');for(let y=0;y<vh;y+=32){rect(0,y,vw,3,'#644634');for(let x=(y%64?20:0);x<vw;x+=84){rect(x,y+4,2,27,'#8d6346');rect(x+3,y+5,77,2,'#a77a53')}}
+ rect(0,0,vw,22,'#493342');rect(0,0,vw,7,'#79515a');
+ // Window, rug, table, shelves, fireplace, bed and chairs
+ rect(vw*.12,45,70,52,'#684735');rect(vw*.135,50,64,42,'#75b9c7');rect(vw*.165,50,4,42,'#e6c78c');rect(vw*.135,68,64,4,'#e6c78c');
+ rect(vw*.32,vh*.43,vw*.36,vh*.28,'#593c68');rect(vw*.34,vh*.45,vw*.32,vh*.24,'#986a9c');rect(vw*.38,vh*.49,vw*.24,vh*.16,'#c49aaf');
+ rect(vw*.72,42,74,32,'#6c4935');rect(vw*.72,34,74,9,'#a4774b');for(let i=0;i<4;i++)rect(vw*.74+i*16,48,8,18,['#d3a85c','#b5d28b','#8db8c9','#d7a0aa'][i]);
+ rect(vw*.08,vh*.19,78,30,'#6c4935');rect(vw*.08,vh*.16,78,9,'#a4774b');rect(vw*.1,vh*.22,12,20,'#d3a85c');
+ rect(vw*.72,vh*.18,72,48,'#704c37');rect(vw*.75,vh*.13,64,10,'#a4774b');rect(vw*.75,vh*.2,54,35,'#956b49');
+ rect(vw*.18,vh*.65,82,24,'#704b36');rect(vw*.18,vh*.62,82,10,'#bb8b55');rect(vw*.2,vh*.66,8,34,'#553c30');rect(vw*.53,vh*.67,40,28,'#694632');rect(vw*.55,vh*.64,36,10,'#b77e4d');
+ const resident=inside.resident==='Mira'?npcs[0]:inside.resident==='Lina'?npcs[2]:inside.resident==='Tomas'?npcs[3]:null;
+ drawActor(atlas,vw*.76,vh*.57,42,48,'down',Math.floor(performance.now()/350)%2,false);
+ ctx.fillStyle='#fff1d4';ctx.font='12px monospace';ctx.textAlign='center';ctx.fillText(inside.resident,vw*.76,vh*.57-32);
+ drawActor(hero,vw/2,vh*.79,48,56,player.dir,player.moving?player.anim:0,true);
+ ctx.fillStyle='#fff1c7';ctx.fillText('PORTA • E PARA SAIR',vw/2,vh*.94);ctx.textAlign='left'}
+function draw(){ctx.clearRect(0,0,vw,vh);if(inside){drawInterior();return}ctx.save();ctx.translate(-camera.x,-camera.y);drawGrass();drawRiverAndPaths();houses.forEach(drawHouse);trees.forEach(drawTree);bushes.forEach(drawBush);
+ // small flowers and stones add natural detail
+ for(let i=0;i<160;i++){const x=rand(i+400)*WORLD.w,y=rand(i+800)*WORLD.h;if(i%3===0){rect(x,y,4,4,'#f0d99b');rect(x+3,y-2,3,3,'#f6edc6')}else{rect(x,y,6,4,'#727d68');rect(x+2,y-2,4,2,'#a5a18a')}}
+ npcs.forEach(n=>{drawActor(atlas,n.x,n.y-5,42,48,'down',Math.floor(performance.now()/420)%2,false);ctx.fillStyle='#fff';ctx.font='13px monospace';ctx.textAlign='center';ctx.fillText(n.name,n.x,n.y-37)});
+ slimes.forEach(m=>{if(m.hp<=0)return;drawActor(atlas,m.x,m.y,39,38,'down',Math.floor(performance.now()/180)%2,false);rect(m.x-15,m.y-28,30,5,'#333');rect(m.x-15,m.y-28,30*m.hp/m.max,5,'#ed6b6b');if(m.awake){ctx.fillStyle='#ffe7a0';ctx.font='10px system-ui';ctx.fillText('!',m.x,m.y-35)}});
+ shots.forEach(s=>{ctx.save();ctx.shadowColor='#bd72ff';ctx.shadowBlur=15;ellipse(s.x,s.y,8,8,'#9b45ff');ellipse(s.x-2,s.y-2,3,3,'#fff0ff');ctx.restore()});
+ ctx.save();if(player.invuln>0&&Math.floor(performance.now()/80)%2===0)ctx.globalAlpha=.35;drawActor(hero,player.x,player.y-3,48,56,player.dir,player.moving?player.anim:0,true);ctx.restore();ctx.textAlign='left';ctx.restore()}
+function updateHud(){$('#lv').textContent=player.level;$('#hp').textContent=Math.ceil(player.hp);$('#mp').textContent=Math.ceil(player.mp);$('#xp').textContent=player.xp;$('#coin').textContent=player.coins;$('#questText').textContent=quest===0?'Explore a vila. Fale com Mira para começar.':quest===1?'Derrote 3 slimes no bosque: '+slimesDone+'/3.':quest===2?'Volte à vila e fale com Mira!':'Missão concluída! Recompensa recebida.'}
+function blocked(x,y){const r=13;if(x<r||y<r||x>WORLD.w-r||y>WORLD.h-r)return true;
+ if(inside){if(x<18||x>vw-18||y<28||y>vh-18)return true;const furn=[{x:vw*.08,y:vh*.16,w:78,h:55},{x:vw*.32,y:vh*.43,w:vw*.36,h:vh*.28},{x:vw*.72,y:34,w:74,h:65},{x:vw*.18,y:vh*.62,w:82,h:40},{x:vw*.53,y:vh*.64,w:40,h:40}];return furn.some(o=>x+r>o.x&&x-r<o.x+o.w&&y+r>o.y&&y-r<o.y+o.h)}
+ for(const t of trees)if(x>t.x+13&&x<t.x+60&&y>t.y+42&&y<t.y+96)return true;
+ for(const b of bushes)if(Math.hypot(x-(b.x+18),y-(b.y+13))<25)return true;
+ for(const h of houses)if(x>h.x-10&&x<h.x+h.w+10&&y>h.y+35&&y<h.y+h.h-5){if(Math.abs(x-h.doorX)<22&&y>h.doorY-18)continue;return true}
+ // River is impassable except across the bridge.
+ const riverCenter=780+Math.sin(y/120)*130+y*.23;if(x>650&&x<1390&&Math.abs(x-riverCenter)<50&&!(y>410&&y<510))return true;
+ // Fence around the training zone, with an entrance on the west side.
+ if(x>1880&&x<2880&&y>330&&y<1410){if(x<1905&&y>840&&y<1005)return false;if(x<1900||x>2860||y<350||y>1390)return true}
+ return false}
+function cast(){if(!started||inside)return;if(player.mp<8){showToast('Mana insuficiente. Aguarde recuperar.');return}player.mp-=8;let target=slimes.filter(m=>m.hp>0&&m.awake).sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y))[0];let dir={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[player.dir];let dx=target?target.x-player.x:dir[0],dy=target?target.y-player.y:dir[1],len=Math.hypot(dx,dy)||1;shots.push({x:player.x,y:player.y-12,vx:dx/len*390,vy:dy/len*390,life:1.25});}
+function interact(){if(inside){inside=null;player.x=insideDoor.x;player.y=insideDoor.y+20;showToast('Você saiu da casa.');return}
+ const h=houses.find(h=>Math.hypot(player.x-h.doorX,player.y-h.doorY)<65);if(h){insideDoor={x:h.doorX,y:h.doorY};inside=h;player.x=vw/2;player.y=vh*.79;showToast('Entrou em '+h.inside+'.');return}
+ const n=npcs.find(n=>Math.hypot(player.x-n.x,player.y-n.y)<65);if(!n){showToast('Chegue perto de um morador ou da porta de uma casa.');return}
+ if(n.name==='Mira'){if(quest===0){quest=1;showToast('Mira: Derrote 3 slimes no bosque e volte aqui!')}else if(quest===1)showToast('Mira: Você derrotou '+slimesDone+'/3. O bosque fica a leste!');else if(quest===2){quest=3;player.xp+=25;player.coins+=20;showToast('Missão concluída! +25 EXP e +20 moedas.')}else showToast('Mira: Obrigada por proteger nossa vila!')}else showToast(n.name+': '+n.dialog);updateHud()}
+function levelCheck(){while(player.xp>=player.level*30){player.xp-=player.level*30;player.level++;player.hp=100;player.mp=60;showToast('Subiu para o nível '+player.level+'!')}}
+function frame(now){if(!started)return;const dt=Math.min(.04,(now-last)/1000||0);last=now;
+ let dx=(keys.ArrowRight||keys.d||touch.right?1:0)-(keys.ArrowLeft||keys.a||touch.left?1:0),dy=(keys.ArrowDown||keys.s||touch.down?1:0)-(keys.ArrowUp||keys.w||touch.up?1:0);
+ player.moving=!!(dx||dy);if(player.moving){const l=Math.hypot(dx,dy);dx/=l;dy/=l;player.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');const speed=inside?120:155,nx=player.x+dx*speed*dt,ny=player.y+dy*speed*dt;if(!blocked(nx,player.y))player.x=nx;if(!blocked(player.x,ny))player.y=ny;player.anim=Math.floor(now/110)%4}
+ player.invuln=Math.max(0,player.invuln-dt);
+ if(!inside){slimes.forEach(m=>{if(m.hp<=0)return;const dist=Math.hypot(player.x-m.x,player.y-m.y);m.awake=dist<150;if(m.awake){const dx=player.x-m.x,dy=player.y-m.y,l=Math.hypot(dx,dy)||1;if(dist>32){const nx=m.x+dx/l*50*dt,ny=m.y+dy/l*50*dt;if(!blocked(nx,m.y))m.x=nx;if(!blocked(m.x,ny))m.y=ny}else if(m.cooldown<=0&&player.invuln<=0){player.hp=Math.max(0,player.hp-8);player.invuln=1;m.cooldown=1.2;if(player.hp<=0){player.hp=100;player.x=360;player.y=520;showToast('Você foi levado de volta à vila para se recuperar.')}}}m.cooldown=Math.max(0,(m.cooldown||0)-dt)});
+ shots.forEach(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;slimes.forEach(m=>{if(m.hp>0&&m.awake&&Math.hypot(m.x-s.x,m.y-s.y)<25){m.hp-=20;s.life=0;if(m.hp<=0){player.xp+=12;player.coins+=4+Math.floor(Math.random()*4);if(quest===1){slimesDone++;if(slimesDone>=3)quest=2}levelCheck();updateHud()}}})});for(let i=shots.length-1;i>=0;i--)if(shots[i].life<=0)shots.splice(i,1);
+ player.mp=Math.min(60,player.mp+dt*3);camera.x=Math.max(0,Math.min(WORLD.w-vw,player.x-vw/2));camera.y=Math.max(0,Math.min(WORLD.h-vh,player.y-vh/2));
+ }else{shots.length=0}
+ if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('#toast').style.display='none'}
+ draw();updateHud();requestAnimationFrame(frame)}
+document.querySelectorAll('[data-dir]').forEach(btn=>{const dir=btn.dataset.dir;btn.addEventListener('pointerdown',e=>{e.preventDefault();touch[dir]=true;btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,()=>touch[dir]=false))});
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key===' '&&!e.repeat)cast();if(e.key.toLowerCase()==='e'&&!e.repeat)interact()},{passive:false});
+addEventListener('keyup',e=>keys[e.key]=false);addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false);Object.keys(touch).forEach(k=>touch[k]=false)});
+$('#cast').addEventListener('click',cast);$('#interact').addEventListener('click',interact);
+$('#go').addEventListener('click',()=>{if(started)return;started=true;$('#start').classList.add('hidden');last=performance.now();requestAnimationFrame(frame)});
+drawGrass();draw();updateHud();
 })();
-</script>
+</script></body></html>
