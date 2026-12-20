@@ -1,14 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
-<defs><style>.ink{fill:#21152d}.skin{fill:#f1bd91}.gold{fill:#f5c85c}.purple{fill:#713bb0}.deep{fill:#452267}.white{fill:#f6f0ff}.boot{fill:#583629}</style></defs>
-<!-- shadow --><path fill="#172b2a" opacity=".35" d="M13 58h38v3H13z"/>
-<!-- cloak silhouette and shoulders --><path class="ink" d="M14 28h36v25H14zM18 50h28v7H18z"/><path class="deep" d="M13 29h38l-4 22H17z"/><path class="purple" d="M17 30h30l-3 19H20z"/>
-<!-- gold cloak trim --><path class="gold" d="M15 31h4v17h-4zm30 0h4v17h-4zM19 47h26v3H19z"/>
-<!-- sleeves, hands --><path class="purple" d="M10 32h8v15h-5zM46 32h8v15h-5z"/><path class="gold" d="M12 40h5v3h-5m35-3h5v3h-5"/><path class="skin" d="M11 43h6v5h-6m36-5h6v5h-6"/>
-<!-- head and face --><path class="skin" d="M22 15h20v22H22z"/><path class="ink" d="M22 24h5v5h-5m15 0h5v-5h-5"/><path fill="#fff" d="M23 29h4v3h-4m14 0h4v-3h-4"/><path fill="#9c5c54" d="M29 34h6v2h-6"/>
-<!-- bright layered white hair --><path class="ink" d="M17 17 14 10 20 7 23 2 30 5 34 1 40 5 47 3 53 10 50 20 45 23 42 17 37 22 31 17 25 23 20 20z"/>
-<path class="white" d="M18 15 17 10 22 6 25 4 30 8 34 3 39 7 46 5 51 11 48 17 44 20 41 15 36 19 31 14 25 20 21 18z"/>
-<path fill="#c9b7e4" d="M19 11 24 6 28 9 23 15zM31 7 35 5 39 9 35 14zM42 8 47 7 49 12 44 15zM24 16 29 12 32 16 27 20z"/>
-<!-- hood / collar and amulet --><path class="deep" d="M18 28h28v7H18z"/><path class="gold" d="M27 29h10v11H27z"/><path fill="#bd83ff" d="M30 32h4v5h-4z"/>
-<!-- boots --><path class="boot" d="M18 51h13v8H16v-4h2zm18 0h12v8H35v-4h1z"/><path fill="#d79a4b" d="M17 56h14v2H17zm18 0h14v2H35z"/>
-<!-- staff --><path fill="#8d66c2" d="M53 19h3v39h-3z"/><path class="gold" d="M51 15h7v7h-7z"/><path fill="#b86cff" d="M50 10h9v7h-9z"/><path fill="#f4d7ff" d="M53 12h3v3h-3z"/>
+<defs><style>.ink{fill:#21152d}.skin{fill:#f3c39c}.gold{fill:#f5ca68}.purple{fill:#7138a8}.deep{fill:#3e205f}.white{fill:#f8f2ff}.boot{fill:#513326}</style></defs>
+<path fill="#172b2a" opacity=".38" d="M10 58h45v4H10z"/>
+<!-- cape silhouette and layered folds -->
+<path class="ink" d="M13 27h38l5 25-8 6H16L8 51z"/><path class="deep" d="M14 29h36l4 21-8 7H17l-7-7z"/>
+<path class="purple" d="M17 31h30l4 17-7 6H19l-6-6z"/><path fill="#9255c5" d="M17 34h5v13h-5zm25 0h5v13h-5zM22 49h20v3H22z"/>
+<path class="gold" d="M12 30h5v19h-5zm35 0h5v19h-5zM17 48h31v4H17z"/>
+<path fill="#d99b4b" d="M20 52h7v4h-7zm18 0h7v4h-7z"/>
+<!-- sleeves and hands -->
+<path class="ink" d="M10 32h10v16H9zm35 0h10v16H45z"/><path class="purple" d="M12 33h7v12h-7zm34 0h7v12h-7z"/>
+<path class="gold" d="M11 40h7v4h-7zm36 0h7v4h-7z"/><path class="skin" d="M12 43h6v6h-6zm35 0h6v6h-6z"/>
+<!-- neck and face -->
+<path class="ink" d="M20 14h25v25H20z"/><path class="skin" d="M22 15h21v22H22z"/><path fill="#d99678" d="M23 31h4v4h-4zm16 0h4v4h-4z"/>
+<path class="ink" d="M23 24h6v6h-6zm14 0h6v6h-6z"/><path fill="#fff" d="M24 25h3v3h-3zm14 0h3v3h-3z"/><path fill="#9e5d62" d="M29 33h7v2h-7z"/>
+<!-- voluminous silver hair, layered locks -->
+<path class="ink" d="M14 19 11 11 18 8 21 3 29 5 34 1 41 5 49 3 56 11 53 22 47 25 43 18 38 23 32 17 26 24 20 21z"/>
+<path class="white" d="M16 17 14 11 20 7 23 4 30 8 34 4 40 8 48 6 53 12 50 18 45 22 42 15 37 20 31 14 25 21 20 19z"/>
+<path fill="#d7cce9" d="M17 12 22 7 27 10 22 16zM30 8 34 5 38 9 34 14zM43 9 49 8 51 13 46 17zM24 17 29 13 33 17 28 21zM38 17 43 13 46 17 41 21z"/>
+<path fill="#a997c5" d="M18 17 22 14 24 18 20 21zM47 17 51 14 49 20 45 22z"/>
+<!-- collar, gold clasp and gem -->
+<path class="deep" d="M17 29h30v8H17z"/><path class="gold" d="M25 29h14v12H25z"/><path fill="#b97bff" d="M29 32h6v6h-6z"/><path fill="#f7d8ff" d="M30 32h2v2h-2z"/>
+<!-- boots -->
+<path class="ink" d="M17 51h14v9H14v-5h3zm18 0h14v9H34v-5h1z"/><path class="boot" d="M18 52h11v5H17v-3h1zm18 0h11v5H35v-3h1z"/><path fill="#d49a50" d="M15 57h15v2H15zm20 0h15v2H35z"/>
+<!-- staff -->
+<path fill="#50306f" d="M54 17h4v43h-4z"/><path fill="#b58a4e" d="M53 18h2v40h-2z"/><path class="gold" d="M51 12h9v9h-9z"/><path fill="#8c35e5" d="M50 7h10v9H50z"/><path fill="#e7baff" d="M53 9h4v5h-4z"/><path fill="#fff" d="M54 9h2v2h-2z"/>
 </svg>
