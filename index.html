@@ -10,7 +10,8 @@
 <div class="screen" id="start"><div class="card"><h1>VACCAWP</h1><b>A JORNADA ARCANA</b><p>Explore a Vila Inicial, converse com os moradores e derrote slimes para ganhar experiência e moedas.</p><p>Use WASD/setas ou os controles na tela. Espaço lança magia; E conversa.</p><button id="go">COMEÇAR</button></div></div></div>
 <script>
 (()=> {
-const c=document.querySelector('#g'),x=c.getContext('2d'),$=s=>document.querySelector(s);\nfunction resizeGame(){const h=360,w=Math.max(202,Math.round(h*innerWidth/innerHeight));c.width=w;c.height=h}resizeGame();addEventListener('resize',resizeGame);
+const c=document.querySelector('#g'),x=c.getContext('2d'),$=s=>document.querySelector(s);
+function resizeGame(){const h=360,w=Math.max(202,Math.round(h*innerWidth/innerHeight));c.width=w;c.height=h}resizeGame();addEventListener('resize',resizeGame);
 const W=2400,H=1600;
 const atlas=new Image();atlas.src='assets/sprites.svg?v=map3';
 const heroImg=new Image();heroImg.src='assets/hero.svg?v=map3';
@@ -71,7 +72,8 @@ function draw(){x.clearRect(0,0,c.width,c.height);x.save();x.translate(-cam.x,-c
 box(0,0,W,H,'#527f55');
 // Textured grass with deterministic detail across the full map.
 for(let i=0;i<2400;i++){let gx=rand(i+1)*W,gy=rand(i+9001)*H,r=rand(i+17001);if(r<.48)box(gx,gy,2+rand(i+30)*5,1+rand(i+50)*2,['#5b895c','#47764e','#628d5d'][Math.floor(rand(i+70)*3)]);else if(r<.86){let hh=3+rand(i+90)*6;box(gx,gy,2,hh,'#8eaf68');box(gx+2,gy+1,2,Math.max(2,hh-2),'#b1c879')}else{box(gx,gy,3,3,'#e6d99a');box(gx+2,gy-2,2,2,'#fff0bf')}}
- drawWorldDetails();\n// Main village road leading east to the training meadow.
+ drawWorldDetails();
+// Main village road leading east to the training meadow.
 box(0,565,1450,82,'#b69a6c');box(0,578,1450,5,'#d9bd85');box(0,632,1450,5,'#8e704f');
 box(1230,565,95,420,'#b69a6c');box(1260,565,5,420,'#d9bd85');
 houses.forEach(h=>house(h));trees.forEach(tree);
