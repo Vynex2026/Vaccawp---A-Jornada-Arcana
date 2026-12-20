@@ -2,7 +2,7 @@
 <html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Vaccawp — A Jornada Arcana</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#101827;color:#fff3d6;font:14px system-ui;overflow:hidden}#stage{position:fixed;width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#527f55;isolation:isolate}canvas{display:block;width:100%;height:100%;background:#527f55;image-rendering:pixelated;touch-action:none}.hud{position:absolute;z-index:3;top:1.5%;left:1.5%;background:#101b2ddd;border:2px solid #d6bd82;border-radius:10px;padding:clamp(5px,1vw,9px);pointer-events:none;font-size:clamp(10px,1.5vw,16px)}.controls{position:absolute;z-index:4;bottom:2%;left:1.5%;right:1.5%;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.controls button{pointer-events:auto}.pad{display:grid;grid-template-columns:clamp(34px,5vw,54px) clamp(34px,5vw,54px) clamp(34px,5vw,54px);gap:clamp(3px,.5vw,6px)}.pad button:nth-child(1){grid-column:2}.pad button:nth-child(2){grid-column:1;grid-row:2}.pad button:nth-child(3){grid-column:2;grid-row:2}.pad button:nth-child(4){grid-column:3;grid-row:2}.actions{display:grid;grid-template-columns:repeat(2,clamp(54px,7vw,78px));gap:clamp(4px,.6vw,7px)}button{height:clamp(38px,6vw,54px);border:1px solid #e5cf9b;border-radius:10px;background:#263956ef;color:white;font-weight:bold;font-size:clamp(10px,1.35vw,15px)}.screen{position:absolute;z-index:5;inset:0;background:#08111ddd;display:grid;place-items:center}.card{background:#1a2940;border:2px solid #d6bd82;border-radius:16px;padding:clamp(14px,3vw,24px);max-width:min(420px,92%);margin:10px;text-align:center;font-size:clamp(11px,1.7vw,16px)}.card h1{color:#f3d27c;margin:0;font-size:clamp(22px,4vw,34px)}.quest{position:absolute;z-index:3;top:1.5%;right:1.5%;max-width:42%;background:#101b2ddd;border:2px solid #d6bd82;border-radius:9px;padding:6px 8px;font-size:clamp(9px,1.25vw,13px);line-height:1.35;pointer-events:none}.quest b{color:#f3d27c}.hidden{display:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#101827;color:#fff3d6;font:14px system-ui;overflow:hidden}#stage{position:fixed;width:100vw;height:100dvh;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#527f55;isolation:isolate}canvas{display:block;width:100%;height:100%;background:#527f55;image-rendering:pixelated;touch-action:none}.hud{position:absolute;z-index:3;top:1.5%;left:1.5%;background:#101b2ddd;border:2px solid #d6bd82;border-radius:10px;padding:clamp(5px,1vw,9px);pointer-events:none;font-size:clamp(10px,1.5vw,16px)}.controls{position:absolute;z-index:4;bottom:2%;left:1.5%;right:1.5%;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.controls button{pointer-events:auto}.pad{display:grid;grid-template-columns:clamp(34px,5vw,54px) clamp(34px,5vw,54px) clamp(34px,5vw,54px);gap:clamp(3px,.5vw,6px)}.pad button:nth-child(1){grid-column:2}.pad button:nth-child(2){grid-column:1;grid-row:2}.pad button:nth-child(3){grid-column:2;grid-row:2}.pad button:nth-child(4){grid-column:3;grid-row:2}.actions{display:grid;grid-template-columns:repeat(2,clamp(54px,7vw,78px));gap:clamp(4px,.6vw,7px)}button{height:clamp(38px,6vw,54px);border:1px solid #e5cf9b;border-radius:10px;background:#263956ef;color:white;font-weight:bold;font-size:clamp(10px,1.35vw,15px)}.screen{position:absolute;z-index:5;inset:0;background:#08111ddd;display:grid;place-items:center}.card{background:#1a2940;border:2px solid #d6bd82;border-radius:16px;padding:clamp(14px,3vw,24px);max-width:min(420px,92%);margin:10px;text-align:center;font-size:clamp(11px,1.7vw,16px)}.card h1{color:#f3d27c;margin:0;font-size:clamp(22px,4vw,34px)}.quest{position:absolute;z-index:3;top:1.5%;right:1.5%;max-width:42%;background:#101b2ddd;border:2px solid #d6bd82;border-radius:9px;padding:6px 8px;font-size:clamp(9px,1.25vw,13px);line-height:1.35;pointer-events:none}.quest b{color:#f3d27c}.hidden{display:none}
 </style>
 <div id="stage"><canvas id="g" width="480" height="270"></canvas>
 <div class="hud">🧙 VACCAWP · Nv <b id="lv">1</b><br>❤️ <b id="hp">100</b>　✨ <b id="mp">60</b><br>EXP <b id="xp">0</b>/30　🪙 <b id="coin">0</b></div><div class="quest" id="quest"><b>MISSÃO: A ameaça dos slimes</b><br><span id="questText">Fale com Mira para começar.</span></div>
@@ -10,7 +10,7 @@
 <div class="screen" id="start"><div class="card"><h1>VACCAWP</h1><b>A JORNADA ARCANA</b><p>Explore a Vila Inicial, converse com os moradores e derrote slimes para ganhar experiência e moedas.</p><p>Use WASD/setas ou os controles na tela. Espaço lança magia; E conversa.</p><button id="go">COMEÇAR</button></div></div></div>
 <script>
 (()=> {
-const c=document.querySelector('#g'),x=c.getContext('2d'),$=s=>document.querySelector(s);
+const c=document.querySelector('#g'),x=c.getContext('2d'),$=s=>document.querySelector(s);\nfunction resizeGame(){const h=360,w=Math.max(202,Math.round(h*innerWidth/innerHeight));c.width=w;c.height=h}resizeGame();addEventListener('resize',resizeGame);
 const W=2400,H=1600;
 const atlas=new Image();atlas.src='assets/sprites.svg?v=map3';
 const heroImg=new Image();heroImg.src='assets/hero.svg?v=map3';
@@ -18,8 +18,8 @@ const p={x:180,y:210,hp:100,mp:60,xp:0,lv:1,coin:0,dir:1,hit:0};
 const keys={},touch={},shots=[],cam={x:0,y:0};
 let started=false,last=0,moving=false,stepFrame=0,questState=0,slimesDefeated=0;
 const npcs=[
-{x:300,y:210,n:'Mira',sprite:1,t:'Bem-vindo! A área dos slimes fica depois da ponte, ao leste. Prepare-se antes de entrar!'},
-{x:450,y:310,n:'Mestre Orin',sprite:2,t:'Os monstros não atacam na vila. Vá até o Bosque dos Slimes para treinar.'}
+{x:300,y:210,n:'Mira',sprite:2,t:'Bem-vindo! A área dos slimes fica depois da ponte, ao leste. Prepare-se antes de entrar!'},
+{x:450,y:310,n:'Mestre Orin',sprite:3,t:'Os monstros não atacam na vila. Vá até o Bosque dos Slimes para treinar.'}
 ];
 const slimes=[
 {x:1660,y:430,h:30,cd:0,awake:false},{x:1810,y:530,h:30,cd:0,awake:false},
@@ -34,11 +34,44 @@ function box(a,b,w,h,col){x.fillStyle=col;x.fillRect(a,b,w,h)}
 function sprite(i,a,b,w,h,flip=false){const src=i===0?heroImg:atlas;if(!src.complete||!src.naturalWidth)return;x.save();if(flip){x.translate(a+w,b);x.scale(-1,1);a=0;b=0}if(i===0)x.drawImage(src,0,0,64,64,a,b,w,h);else x.drawImage(src,(i-1)*64,0,64,64,a,b,w,h);x.restore()}
 function house(h){let a=h.x,b=h.y;box(a+8,b+38,116,70,'#79543f');box(a,b+25,132,80,'#b98e68');box(a+7,b+31,118,69,'#c59b72');box(a-10,b+13,152,25,'#493347');box(a-5,b+18,142,14,'#704653');box(a+22,b+2,90,19,'#9f5651');box(a+27,b+5,80,12,'#b96b5b');box(a+57,b+58,27,47,'#49352f');box(a+61,b+62,19,42,'#68453a');box(a+18,b+42,15,16,'#e8c68c');box(a+99,b+42,15,16,'#e8c68c')}
 function tree(t){let a=t.x,b=t.y;box(a+20,b+34,18,43,'#62402c');box(a+4,b+17,50,43,'#204d39');box(a,b+9,58,44,'#286342');box(a+8,b,44,45,'#34794b');box(a+16,b-6,28,38,'#438c53');box(a+13,b+4,13,13,'#59a765');box(a+36,b+1,11,12,'#5ca967')}
-function draw(){x.clearRect(0,0,480,270);x.save();x.translate(-cam.x,-cam.y);
+function path(points,width,color){x.beginPath();x.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)x.lineTo(points[i][0],points[i][1]);x.lineWidth=width;x.lineCap='round';x.lineJoin='round';x.strokeStyle=color;x.stroke()}
+function drawWorldDetails(){
+ // Meandering river in the northern/eastern wilderness with a wooden crossing.
+ path([[760,0],[790,170],[735,310],[820,470],[900,620],[870,790],[970,980],[1040,1180],[1110,1600]],92,'#285f79');
+ path([[760,0],[790,170],[735,310],[820,470],[900,620],[870,790],[970,980],[1040,1180],[1110,1600]],76,'#388eaa');
+ path([[760,0],[790,170],[735,310],[820,470],[900,620],[870,790],[970,980],[1040,1180],[1110,1600]],4,'#75c5c8');
+ // Side paths connect the village, bridge and training forest.
+ path([[0,565],[260,565],[440,600],[650,600],[850,650],[1120,650],[1300,700],[1485,700]],64,'#b88f5d');
+ path([[0,565],[260,565],[440,600],[650,600],[850,650],[1120,650],[1300,700],[1485,700]],5,'#d8b87b');
+ path([[500,570],[500,370],[610,280],[700,200]],42,'#b88f5d');
+ path([[960,640],[1080,510],[1200,450],[1390,450],[1490,500]],40,'#b88f5d');
+ // Wooden bridge over the river.
+ box(755,430,150,58,'#65432e');for(let k=0;k<7;k++)box(760+k*21,434,13,50,k%2?'#b9824d':'#c9945c');
+ box(748,425,164,7,'#e1bd7d');box(748,486,164,7,'#e1bd7d');
+ // Ponds and a small island shrine in the northwest.
+ x.fillStyle='#285f79';x.beginPath();x.ellipse(360,180,135,88,0,0,Math.PI*2);x.fill();
+ x.fillStyle='#398eaa';x.beginPath();x.ellipse(360,180,119,73,0,0,Math.PI*2);x.fill();
+ x.fillStyle='#75c5c8';x.beginPath();x.ellipse(335,158,55,16,-.25,0,Math.PI*2);x.fill();
+ box(326,135,68,52,'#77766b');box(335,143,50,36,'#a39a82');box(348,119,24,18,'#5e536f');
+ // Farm and fenced vegetable plots in the southern village.
+ box(760,840,250,180,'#9c7549');box(770,850,230,160,'#c19a60');
+ for(let r=0;r<5;r++)for(let q=0;q<7;q++){box(785+q*29,866+r*27,17,14,'#6c9b45');box(790+q*29,861+r*27,7,7,'#9ac45b')}
+ for(let q=0;q<11;q++){box(748+q*25,830,4,205,'#d5b27b');box(748+q*25,830,4,205,'#d5b27b')}
+ // Decorative rocks, flowers and grass clumps, avoiding the safe road itself.
+ for(let i=0;i<180;i++){let xx=rand(i+500)*W,yy=rand(i+850)*H;if(yy>535&&yy<665&&xx<1500)continue;
+  if(i%4===0){box(xx,yy,7,5,'#777d69');box(xx+2,yy-2,4,3,'#a6a58a')}
+  else if(i%3===0){box(xx,yy,3,5,'#f2d58c');box(xx+3,yy-2,3,4,'#e8a9a0')}
+  else{box(xx,yy,5,3,'#8eaf68');box(xx+3,yy-3,4,3,'#b5ca79')}
+ }
+ // Dense forest belts frame the edges of the overworld.
+ for(let xx=0;xx<W;xx+=78){if(xx>230&&xx<680)continue;tree({x:xx,y:8});tree({x:xx+22,y:H-90})}
+ for(let yy=100;yy<H-100;yy+=90){tree({x:8,y:yy});tree({x:W-72,y:yy+20})}
+}
+function draw(){x.clearRect(0,0,c.width,c.height);x.save();x.translate(-cam.x,-cam.y);
 box(0,0,W,H,'#527f55');
 // Textured grass with deterministic detail across the full map.
 for(let i=0;i<2400;i++){let gx=rand(i+1)*W,gy=rand(i+9001)*H,r=rand(i+17001);if(r<.48)box(gx,gy,2+rand(i+30)*5,1+rand(i+50)*2,['#5b895c','#47764e','#628d5d'][Math.floor(rand(i+70)*3)]);else if(r<.86){let hh=3+rand(i+90)*6;box(gx,gy,2,hh,'#8eaf68');box(gx+2,gy+1,2,Math.max(2,hh-2),'#b1c879')}else{box(gx,gy,3,3,'#e6d99a');box(gx+2,gy-2,2,2,'#fff0bf')}}
- // Main village road leading east to the training meadow.
+ drawWorldDetails();\n// Main village road leading east to the training meadow.
 box(0,565,1450,82,'#b69a6c');box(0,578,1450,5,'#d9bd85');box(0,632,1450,5,'#8e704f');
 box(1230,565,95,420,'#b69a6c');box(1260,565,5,420,'#d9bd85');
 houses.forEach(h=>house(h));trees.forEach(tree);
@@ -51,8 +84,8 @@ x.fillStyle='#fff1c7';x.font='bold 18px system-ui';x.fillText('BOSQUE DOS SLIMES
 x.font='13px system-ui';x.fillText('Área de treinamento • os monstros despertam quando você se aproxima',1530,325);
 trees.filter(t=>t.x>1500&&t.x<2200&&t.y>330&&t.y<1100).forEach(tree);
 npcs.forEach(n=>{sprite(n.sprite,n.x-19,n.y-34,38,42);x.fillStyle='#fff';x.font='12px monospace';x.textAlign='center';x.fillText(n.n,n.x,n.y-40)});x.textAlign='start';
-slimes.forEach(m=>{if(m.h>0){sprite(3,m.x-19,m.y-22,38,36);box(m.x-13,m.y-25,26,4,'#333');box(m.x-13,m.y-25,26*m.h/30,4,'#ed6b6b')}});
-shots.forEach(s=>sprite(4,s.x-11,s.y-11,22,22));
+slimes.forEach(m=>{if(m.h>0){sprite(4,m.x-19,m.y-22,38,36);box(m.x-13,m.y-25,26,4,'#333');box(m.x-13,m.y-25,26*m.h/30,4,'#ed6b6b')}});
+shots.forEach(s=>sprite(5,s.x-11,s.y-11,22,22));
 x.save();if(p.hit>0&&Math.floor(performance.now()/80)%2===0)x.globalAlpha=.35;sprite(0,p.x-22,p.y-32,44,50,p.dir<0);x.restore();
 x.restore()}
 function hud(){$('#lv').textContent=p.lv;$('#hp').textContent=Math.ceil(p.hp);$('#mp').textContent=Math.ceil(p.mp);$('#xp').textContent=p.xp;$('#coin').textContent=p.coin;$('#questText').textContent=questState===0?'Explore a vila. Fale com Mira para iniciar.':questState===1?'Vá ao bosque e derrote slimes: '+slimesDefeated+'/3.':questState===2?'Volte à vila e fale com Mira!':'Missão concluída! Recompensa recebida.'}
@@ -61,7 +94,7 @@ function talk(){let n=npcs.find(z=>Math.hypot(z.x-p.x,z.y-p.y)<58);if(!n){alert(
 function frame(t){if(!started)return;let dt=Math.min(.04,(t-last)/1000||0);last=t;let dx=(keys.ArrowRight||keys.d||touch.right?1:0)-(keys.ArrowLeft||keys.a||touch.left?1:0),dy=(keys.ArrowDown||keys.s||touch.down?1:0)-(keys.ArrowUp||keys.w||touch.up?1:0);moving=!!(dx||dy);if(moving){let l=Math.hypot(dx,dy);p.x+=dx/l*145*dt;p.y+=dy/l*145*dt;if(Math.abs(dx)>Math.abs(dy))p.dir=Math.sign(dx);stepFrame=Math.floor(t/110)}p.x=Math.max(18,Math.min(W-18,p.x));p.y=Math.max(30,Math.min(H-30,p.y));p.hit=Math.max(0,p.hit-dt);
 slimes.forEach(m=>{if(m.h<=0)return;let d=Math.hypot(p.x-m.x,p.y-m.y);m.awake=d<175;if(m.awake){let sx=p.x-m.x,sy=p.y-m.y,l=Math.hypot(sx,sy)||1;if(d>28){m.x+=sx/l*48*dt;m.y+=sy/l*48*dt}else if(m.cd<=0&&p.hit<=0){p.hp=Math.max(0,p.hp-9);p.hit=.8;m.cd=1.15;if(p.hp<=0){p.hp=100;p.x=180;p.y=210;alert('Você foi derrotado e voltou para a vila segura.');}}m.cd=Math.max(0,m.cd-dt)}});
 shots.forEach(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;s.t-=dt;slimes.forEach(m=>{if(m.h>0&&m.awake&&Math.hypot(m.x-s.x,m.y-s.y)<23){m.h-=18;s.t=0;if(m.h<=0){if(questState===1){slimesDefeated++;if(slimesDefeated>=3)questState=2}p.xp+=12;p.coin+=4+Math.floor(Math.random()*4);if(p.xp>=p.lv*30){p.xp-=p.lv*30;p.lv++;p.hp=100;p.mp=60}}}})});shots.splice(0,shots.length,...shots.filter(s=>s.t>0));
-p.mp=Math.min(60,p.mp+dt*2);cam.x=Math.max(0,Math.min(W-480,p.x-240));cam.y=Math.max(0,Math.min(H-270,p.y-135));draw();hud();requestAnimationFrame(frame)}
+p.mp=Math.min(60,p.mp+dt*2);cam.x=Math.max(0,Math.min(W-c.width,p.x-c.width/2));cam.y=Math.max(0,Math.min(H-c.height,p.y-c.height/2));draw();hud();requestAnimationFrame(frame)}
 document.querySelectorAll('[data-d]').forEach(b=>{let d=b.dataset.d;b.onpointerdown=e=>{e.preventDefault();touch[d]=1};['pointerup','pointercancel','pointerleave'].forEach(v=>b.addEventListener(v,()=>touch[d]=0))});
 onkeydown=e=>{keys[e.key]=1;if(e.key===' ')cast();if(e.key.toLowerCase()==='e')talk()};onkeyup=e=>keys[e.key]=0;
 $('#cast').onclick=cast;$('#talk').onclick=talk;$('#go').onclick=()=>{$('#start').classList.add('hidden');started=true;requestAnimationFrame(frame)};
