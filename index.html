@@ -53,7 +53,8 @@ function tree(t){
  [[9,5],[28,0],[48,17],[19,29],[57,27],[35,39]].forEach((q,i)=>box(a+q[0],b+q[1],8,6,i%2?'#75b94e':'#5ca64a'));
  box(a+14,b+12,6,5,'#9bd15b');box(a+48,b+5,5,4,'#8ac958');
 }
-function bush(a,b,scale=1){const q=scale; x.fillStyle='#174b35';x.fillRect(a,b+8*q,28*q,12*q);x.fillStyle='#267342';x.fillRect(a+2*q,b+3*q,24*q,13*q);x.fillStyle='#46934b';x.fillRect(a+6*q,b,16*q,10*q);x.fillStyle='#83bd50';x.fillRect(a+8*q,b+2*q,5*q,3*q);x.fillRect(a+19*q,b+5*q,4*q,3*q)}\nfunction path(points,width,color){x.beginPath();x.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)x.lineTo(points[i][0],points[i][1]);x.lineWidth=width;x.lineCap='round';x.lineJoin='round';x.strokeStyle=color;x.stroke()}
+function bush(a,b,scale=1){const q=scale; x.fillStyle='#174b35';x.fillRect(a,b+8*q,28*q,12*q);x.fillStyle='#267342';x.fillRect(a+2*q,b+3*q,24*q,13*q);x.fillStyle='#46934b';x.fillRect(a+6*q,b,16*q,10*q);x.fillStyle='#83bd50';x.fillRect(a+8*q,b+2*q,5*q,3*q);x.fillRect(a+19*q,b+5*q,4*q,3*q)}
+function path(points,width,color){x.beginPath();x.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)x.lineTo(points[i][0],points[i][1]);x.lineWidth=width;x.lineCap='round';x.lineJoin='round';x.strokeStyle=color;x.stroke()}
 function drawWorldDetails(){
  // Meandering river in the northern/eastern wilderness with a wooden crossing.
  path([[720,0],[790,170],[735,310],[820,470],[900,620],[870,790],[970,980],[1040,1180],[1110,1600],[1240,1900],[1320,2200]],118,'#285f79');
@@ -102,10 +103,11 @@ for(let xx=1800;xx<2890;xx+=76){box(xx,295,8,20,'#d6bd82');box(xx,1465,8,20,'#d6
 box(1768,700,32,125,'#527f55');box(1777,706,14,112,'#b69a6c');
 x.fillStyle='#fff1c7';x.font='bold 18px system-ui';x.fillText('BOSQUE DOS SLIMES',2030,345);
 x.font='13px system-ui';x.fillText('Área de treinamento • aproxime-se para despertar os monstros',1900,372);
-trees.filter(t=>t.x>1800&&t.x<2880&&t.y>380&&t.y<1450).forEach(tree);\n for(let i=0;i<95;i++){let bx=rand(i+440)*W,by=rand(i+940)*H;if(by<540||by>H-100)continue;bush(bx,by,.7+rand(i+1400)*.8)}
+trees.filter(t=>t.x>1800&&t.x<2880&&t.y>380&&t.y<1450).forEach(tree);
+ for(let i=0;i<95;i++){let bx=rand(i+440)*W,by=rand(i+940)*H;if(by<540||by>H-100)continue;bush(bx,by,.7+rand(i+1400)*.8)}
 npcs.forEach(n=>{sprite(n.sprite,n.x-19,n.y-34,38,42);x.fillStyle='#fff';x.font='12px monospace';x.textAlign='center';x.fillText(n.n,n.x,n.y-40)});x.textAlign='start';
 slimes.forEach(m=>{if(m.h>0){sprite(4,m.x-19,m.y-22,38,36);box(m.x-13,m.y-25,26,4,'#333');box(m.x-13,m.y-25,26*m.h/30,4,'#ed6b6b')}});
-shots.forEach(s=>x.save();x.shadowColor='#b56aff';x.shadowBlur=12;x.fillStyle='#9b45ff';x.beginPath();x.arc(s.x,s.y,7,0,Math.PI*2);x.fill();x.fillStyle='#f5d9ff';x.beginPath();x.arc(s.x-2,s.y-2,3,0,Math.PI*2);x.fill();x.restore());
+shots.forEach(s=>{x.save();x.shadowColor='#b56aff';x.shadowBlur=12;x.fillStyle='#9b45ff';x.beginPath();x.arc(s.x,s.y,7,0,Math.PI*2);x.fill();x.fillStyle='#f5d9ff';x.beginPath();x.arc(s.x-2,s.y-2,3,0,Math.PI*2);x.fill();x.restore()});
 x.save();if(p.hit>0&&Math.floor(performance.now()/80)%2===0)x.globalAlpha=.35;sprite(0,p.x-22,p.y-32,44,50,p.dir<0);x.restore();
 x.restore()}
 function hud(){$('#lv').textContent=p.lv;$('#hp').textContent=Math.ceil(p.hp);$('#mp').textContent=Math.ceil(p.mp);$('#xp').textContent=p.xp;$('#coin').textContent=p.coin;$('#questText').textContent=questState===0?'Explore a vila. Fale com Mira para iniciar.':questState===1?'Vá ao bosque e derrote slimes: '+slimesDefeated+'/3.':questState===2?'Volte à vila e fale com Mira!':'Missão concluída! Recompensa recebida.'}
