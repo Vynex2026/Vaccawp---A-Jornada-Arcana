@@ -46,14 +46,38 @@ function house(h){
 }
 function tree(t){
  let a=t.x,b=t.y;
- // trunk and layered, irregular foliage clusters with pixel highlights
- box(a+24,b+48,17,42,'#563a29');box(a+27,b+50,6,36,'#805037');
- const blobs=[[-2,25,31,32,'#174b35'],[18,8,38,39,'#1d5839'],[43,20,34,34,'#185037'],[8,-3,37,37,'#286b3e'],[34,-8,34,35,'#347b43'],[22,17,39,35,'#398649']];
- blobs.forEach(z=>{x.fillStyle=z[4];x.fillRect(a+z[0],b+z[1],z[2],z[3])});
- [[9,5],[28,0],[48,17],[19,29],[57,27],[35,39]].forEach((q,i)=>box(a+q[0],b+q[1],8,6,i%2?'#75b94e':'#5ca64a'));
- box(a+14,b+12,6,5,'#9bd15b');box(a+48,b+5,5,4,'#8ac958');
+ // Trunk with bark texture and root flare.
+ box(a+25,b+47,19,48,'#392b27');box(a+28,b+49,12,42,'#805039');box(a+34,b+53,3,34,'#a36a43');
+ box(a+20,b+83,8,9,'#60402f');box(a+42,b+84,9,8,'#60402f');
+ // Rounded layered canopy with deep shadow, midtone foliage and highlights.
+ const layers=[
+ [-5,31,39,32,'#174b35'],[8,15,45,43,'#1d5b3b'],[34,18,42,40,'#205f3d'],
+ [3,1,39,40,'#287044'],[27,-8,39,43,'#347e46'],[49,7,27,34,'#286b3e'],
+ [17,12,43,39,'#438b4b'],[0,28,34,25,'#2c7540'],[38,29,34,25,'#347d43']
+ ];
+ layers.forEach(z=>box(a+z[0],b+z[1],z[2],z[3],z[4]));
+ // Pixel clusters create leaf volume rather than a flat square canopy.
+ [[8,13,10,7,'#65a94d'],[22,3,9,8,'#75b957'],[43,8,10,7,'#5da34b'],
+ [3,34,9,7,'#3b8848'],[29,24,12,8,'#58a34e'],[55,29,8,7,'#4b9848'],
+ [17,44,11,7,'#367e42'],[42,48,10,6,'#3b8744'],[31,13,7,6,'#8acb5e'],
+ [13,22,6,5,'#9bd36a'],[51,17,6,5,'#83c45a'],[35,36,7,5,'#78b954']
+ ].forEach(z=>box(a+z[0],b+z[1],z[2],z[3],z[4]));
+ // Small dark gaps and leaf glints.
+ box(a+24,b+34,5,4,'#245f39');box(a+47,b+39,4,4,'#28673c');
+ box(a+15,b+18,4,3,'#b1db76');box(a+37,b+8,4,3,'#c0df80');
 }
-function bush(a,b,scale=1){const q=scale; x.fillStyle='#174b35';x.fillRect(a,b+8*q,28*q,12*q);x.fillStyle='#267342';x.fillRect(a+2*q,b+3*q,24*q,13*q);x.fillStyle='#46934b';x.fillRect(a+6*q,b,16*q,10*q);x.fillStyle='#83bd50';x.fillRect(a+8*q,b+2*q,5*q,3*q);x.fillRect(a+19*q,b+5*q,4*q,3*q)}
+function bush(a,b,scale=1){
+ const q=scale;
+ // Low, rounded shrub with layered foliage and tiny leaf highlights.
+ x.fillStyle='#173f30';x.fillRect(a,b+12*q,34*q,10*q);
+ x.fillStyle='#205b38';x.fillRect(a+2*q,b+7*q,30*q,13*q);
+ x.fillStyle='#2f7841';x.fillRect(a+5*q,b+3*q,24*q,14*q);
+ x.fillStyle='#46934a';x.fillRect(a+9*q,b,16*q,12*q);
+ x.fillStyle='#67ad50';x.fillRect(a+10*q,b+2*q,7*q,4*q);
+ x.fillStyle='#83c45a';x.fillRect(a+20*q,b+5*q,5*q,4*q);
+ x.fillStyle='#286b3d';x.fillRect(a+4*q,b+12*q,7*q,5*q);
+ x.fillStyle='#3b8544';x.fillRect(a+25*q,b+13*q,6*q,4*q);
+}
 function path(points,width,color){x.beginPath();x.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)x.lineTo(points[i][0],points[i][1]);x.lineWidth=width;x.lineCap='round';x.lineJoin='round';x.strokeStyle=color;x.stroke()}
 function drawWorldDetails(){
  // Meandering river in the northern/eastern wilderness with a wooden crossing.
