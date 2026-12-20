@@ -13,8 +13,8 @@
 const c=document.querySelector('#g'),x=c.getContext('2d'),$=s=>document.querySelector(s);
 function resizeGame(){const h=360,w=Math.max(202,Math.round(h*innerWidth/innerHeight));c.width=w;c.height=h}resizeGame();addEventListener('resize',resizeGame);
 const W=3200,H=2200;
-const atlas=new Image();atlas.src='assets/sprites.svg?v=map4';
-const heroImg=new Image();heroImg.src='assets/hero.svg?v=map4';
+const atlas=new Image();atlas.src='assets/sprites.svg?v=map5';
+const heroImg=new Image();heroImg.src='assets/hero.svg?v=map5';
 const p={x:220,y:250,hp:100,mp:60,xp:0,lv:1,coin:0,dir:1,hit:0};
 const keys={},touch={},shots=[],cam={x:0,y:0};
 let started=false,last=0,moving=false,stepFrame=0,questState=0,slimesDefeated=0;
