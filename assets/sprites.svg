@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" shape-rendering="crispEdges">
+<defs>
+ <style>.ink{fill:#21172e}.skin{fill:#f1bd91}.gold{fill:#f4c85f}.purple{fill:#542b83}.robe{fill:#713bb0}.blue{fill:#365a9a}.white{fill:#f4f0ff}</style>
+</defs>
+<!-- Vaccawp -->
+<g transform="translate(0 0)">
+ <ellipse cx="32" cy="57" rx="17" ry="4" fill="#172b2a" opacity=".35"/>
+ <path class="ink" d="M15 27h34v25H15z"/><path class="robe" d="M12 28h40l-4 24H16z"/><path class="gold" d="M13 30h4v18h-4zm34 0h4v18h-4zM17 49h30v3H17z"/>
+ <path class="skin" d="M23 16h18v18H23z"/><path class="ink" d="M22 21h5v3h-5m16 0h5v3h-5"/><path class="white" d="M18 7 23 2l5 4 5-5 5 5 7-3 4 8-5 8-4-6-5 5-5-4-6 5-7-7z"/>
+ <path class="purple" d="M20 30h24v5H20z"/><path class="gold" d="M29 31h7v7h-7z"/><path fill="#b78cff" d="M31 32h3v4h-3z"/>
+ <path fill="#5b382c" d="M18 51h11v7H18zm17 0h11v7H35z"/>
+ <path fill="#8b68bd" d="M49 22h3v24h-3z"/><path class="gold" d="M48 18h5v5h-5z"/><path fill="#b88cff" d="M48 13h6v6h-6z"/>
+</g>
+<!-- Mira -->
+<g transform="translate(64 0)">
+ <ellipse cx="32" cy="57" rx="15" ry="4" fill="#172b2a" opacity=".35"/>
+ <path class="ink" d="M17 29h30v24H17z"/><path class="blue" d="M18 31h28v21H18z"/><path class="white" d="M15 31h5v12h-5m29-12h5v12h-5"/>
+ <path class="skin" d="M23 15h18v19H23z"/><path fill="#5b3928" d="M20 15h5v19h-5m20-19h5v19h-5"/><path fill="#e86da9" d="M17 9h30v10H17z"/><path fill="#f18bbb" d="M21 6h22v5H21z"/>
+ <path class="ink" d="M26 23h4v3h-4m10 0h4v-3h-4"/><path fill="#8b513c" d="M30 29h5v2h-5"/>
+ <path fill="#55382e" d="M20 52h10v6H20zm15 0h10v6H35z"/>
+</g>
+<!-- Mestre Orin -->
+<g transform="translate(128 0)">
+ <ellipse cx="32" cy="58" rx="17" ry="4" fill="#172b2a" opacity=".35"/>
+ <path class="ink" d="M14 28h36v27H14z"/><path fill="#31508d" d="M17 29h30v25H17z"/><path class="gold" d="M16 32h4v17h-4m28-17h4v17h-4M19 51h26v3H19"/>
+ <path class="skin" d="M23 15h18v18H23z"/><path class="white" d="M22 27h20v12H22z"/><path class="ink" d="M26 22h4v3h-4m10 0h4v-3h-4"/>
+ <path fill="#70452d" d="M10 13 15 7h34l7 8-4 6H12z"/><path class="gold" d="M14 16h38v4H14z"/><path fill="#8a5937" d="M24 4h16l5 7H19z"/>
+ <path fill="#fff" d="M22 37h20v5H22z"/><path fill="#d7dbe7" d="M25 40h14v5H25z"/>
+ <path fill="#332b38" d="M19 54h11v5H19zm17 0h11v5H36z"/>
+</g>
+<!-- Slime -->
+<g transform="translate(192 0)">
+ <ellipse cx="32" cy="55" rx="22" ry="5" fill="#172b2a" opacity=".35"/>
+ <path fill="#246d42" d="M7 43Q8 19 25 17q7-11 15 0 17 3 17 26l-7 12H14z"/>
+ <path fill="#65d77c" d="M10 42Q12 22 26 21q7-9 13 0 15 2 15 21l-7 10H16z"/>
+ <path fill="#a7f5a0" d="M18 27q5-7 12-4l-8 8z"/><path fill="#e1ffe0" d="M22 24h5v3h-5z"/>
+ <path class="ink" d="M22 38h5v7h-5zm15 0h5v7h-5z"/>
+</g>
+<!-- magic orb -->
+<g transform="translate(256 0)">
+ <circle cx="32" cy="32" r="17" fill="#542b83"/><circle cx="32" cy="32" r="12" fill="#a45bff"/><circle cx="32" cy="32" r="7" fill="#e7b8ff"/><circle cx="30" cy="29" r="3" fill="#fff"/>
+ <path class="gold" d="M31 3h3v8h-3zM31 53h3v8h-3zM3 31h8v3H3zm50 0h8v3h-8zM12 10h4v4h-4zm36 36h4v4h-4z"/>
+ <path fill="#c88cff" d="M8 17h5v3H8zm43 26h5v3h-5z"/>
+</g>
+</svg>
