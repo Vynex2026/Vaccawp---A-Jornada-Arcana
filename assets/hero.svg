@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+<defs><style>.ink{fill:#21152d}.skin{fill:#f1bd91}.gold{fill:#f5c85c}.purple{fill:#713bb0}.deep{fill:#452267}.white{fill:#f6f0ff}.boot{fill:#583629}</style></defs>
+<!-- shadow --><path fill="#172b2a" opacity=".35" d="M13 58h38v3H13z"/>
+<!-- cloak silhouette and shoulders --><path class="ink" d="M14 28h36v25H14zM18 50h28v7H18z"/><path class="deep" d="M13 29h38l-4 22H17z"/><path class="purple" d="M17 30h30l-3 19H20z"/>
+<!-- gold cloak trim --><path class="gold" d="M15 31h4v17h-4zm30 0h4v17h-4zM19 47h26v3H19z"/>
+<!-- sleeves, hands --><path class="purple" d="M10 32h8v15h-5zM46 32h8v15h-5z"/><path class="gold" d="M12 40h5v3h-5m35-3h5v3h-5"/><path class="skin" d="M11 43h6v5h-6m36-5h6v5h-6"/>
+<!-- head and face --><path class="skin" d="M22 15h20v22H22z"/><path class="ink" d="M22 24h5v5h-5m15 0h5v-5h-5"/><path fill="#fff" d="M23 29h4v3h-4m14 0h4v-3h-4"/><path fill="#9c5c54" d="M29 34h6v2h-6"/>
+<!-- bright layered white hair --><path class="ink" d="M17 17 14 10 20 7 23 2 30 5 34 1 40 5 47 3 53 10 50 20 45 23 42 17 37 22 31 17 25 23 20 20z"/>
+<path class="white" d="M18 15 17 10 22 6 25 4 30 8 34 3 39 7 46 5 51 11 48 17 44 20 41 15 36 19 31 14 25 20 21 18z"/>
+<path fill="#c9b7e4" d="M19 11 24 6 28 9 23 15zM31 7 35 5 39 9 35 14zM42 8 47 7 49 12 44 15zM24 16 29 12 32 16 27 20z"/>
+<!-- hood / collar and amulet --><path class="deep" d="M18 28h28v7H18z"/><path class="gold" d="M27 29h10v11H27z"/><path fill="#bd83ff" d="M30 32h4v5h-4z"/>
+<!-- boots --><path class="boot" d="M18 51h13v8H16v-4h2zm18 0h12v8H35v-4h1z"/><path fill="#d79a4b" d="M17 56h14v2H17zm18 0h14v2H35z"/>
+<!-- staff --><path fill="#8d66c2" d="M53 19h3v39h-3z"/><path class="gold" d="M51 15h7v7h-7z"/><path fill="#b86cff" d="M50 10h9v7h-9z"/><path fill="#f4d7ff" d="M53 12h3v3h-3z"/>
+</svg>
